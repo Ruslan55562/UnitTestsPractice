@@ -5,7 +5,7 @@ using Moq;
 
 namespace CountriesApi.Tests;
 
-public class CountryServiceTests
+public class CountryUnitTests
 {
     private Mock<IApiClient> _apiMock;
     private CountryService _service;
@@ -18,7 +18,7 @@ public class CountryServiceTests
     }
 
     [Test]
-    public async Task GetCountryWithHighestPopulation()
+    public async Task GetCountryWithHighestPopulation_WhenMultipleCountriesExist_ReturnsCountryWithMaxPopulation()
     {
         var countries = new List<Country>
     {
@@ -33,12 +33,14 @@ public class CountryServiceTests
 
         var result = await _service.GetCountryWithHighestPopulation();
 
-        Assert.AreEqual("USA", result?.Name, "The country with the highest population isn't the same as expected one");
+        Assert.That(result?.Name, Is.EqualTo("USA"),
+            "The country with the highest population isn't the same as expected one");
+
     }
 
 
     [Test]
-    public async Task GetCountryWithSmallestCapitalPopulation()
+    public async Task GetCountryWithSmallestCapitalPopulation_WhenCountriesAndCapitalsExist_ReturnsCountryWithSmallestCapital()
     {
         var countries = new List<Country>
         {
@@ -63,6 +65,8 @@ public class CountryServiceTests
 
         var result = await _service.GetCountryWithSmallestCapitalPopulation();
 
-        Assert.AreEqual("France", result?.Name, "The capital with the smallest population isn't the same as expected");
+        Assert.That(result?.Name, Is.EqualTo("France"),
+     "The country with the smallest capital population isn't the same as expected");
+
     }
 }
